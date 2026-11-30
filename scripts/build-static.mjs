@@ -10,8 +10,13 @@ const files = new Map();
 for (const theme of ["light", "dark"]) {
   files.set(`hero-${theme}.svg`, renderHero({ theme }));
   files.set(`hero-mobile-${theme}.svg`, renderHero({ mobile: true, theme }));
-  files.set(`work-${theme}.svg`, renderWork({ theme }));
-  files.set(`work-mobile-${theme}.svg`, renderWork({ mobile: true, theme }));
+  for (const project of ["panda", "loopdeck", "viagra"]) {
+    files.set(`work-${project}-${theme}.svg`, renderWork(project, { theme }));
+    files.set(
+      `work-${project}-mobile-${theme}.svg`,
+      renderWork(project, { mobile: true, theme }),
+    );
+  }
   files.set(`stack-${theme}.svg`, renderStack({ theme }));
   files.set(`stack-mobile-${theme}.svg`, renderStack({ mobile: true, theme }));
 }

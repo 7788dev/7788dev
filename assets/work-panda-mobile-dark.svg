@@ -1,0 +1,48 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="420" height="128" viewBox="0 0 420 128" role="img" aria-labelledby="title desc">
+<title id="title">PandaTv</title>
+<desc id="desc">PandaTv，面向 Windows、Android TV 与 iPad 的影视客户端。</desc>
+<defs>
+  <radialGradient id="orb-fill" cx="34%" cy="28%" r="72%">
+    <stop offset="0" stop-color="#D9F5FF"/>
+    <stop offset="0.16" stop-color="#8FD3FF"/>
+    <stop offset="0.42" stop-color="#3AA0FF"/>
+    <stop offset="0.68" stop-color="#0A84FF"/>
+    <stop offset="0.88" stop-color="#0060D7"/>
+    <stop offset="1" stop-color="#003B91"/>
+  </radialGradient>
+  <radialGradient id="orb-glow" cx="50%" cy="50%" r="50%">
+    <stop offset="0" stop-color="#5AC8FA" stop-opacity="0.28"/>
+    <stop offset="0.52" stop-color="#0071E3" stop-opacity="0.1"/>
+    <stop offset="1" stop-color="#0071E3" stop-opacity="0"/>
+  </radialGradient>
+  <linearGradient id="signal-fill" x1="0" y1="0" x2="0" y2="1">
+    <stop offset="0" stop-color="#2997FF" stop-opacity="0.18"/>
+    <stop offset="1" stop-color="#2997FF" stop-opacity="0"/>
+  </linearGradient>
+  <filter id="soft-blur" x="-30%" y="-30%" width="160%" height="160%">
+    <feGaussianBlur stdDeviation="18"/>
+  </filter>
+  <filter id="orb-shadow" x="-30%" y="-30%" width="170%" height="180%">
+    <feDropShadow dx="0" dy="18" stdDeviation="20" flood-color="#003B91" flood-opacity="0.16"/>
+  </filter>
+</defs>
+<style>
+  text { text-rendering: geometricPrecision; }
+  
+</style>
+
+      <rect x="1" y="1" width="418" height="126" rx="22" fill="none" stroke="#3A3A3C" stroke-width="1" opacity="1"/>
+      <rect x="18" y="18" width="42" height="42" rx="13" fill="#2997FF17" stroke="none" stroke-width="1" opacity="1"/>
+      <g transform="translate(23 23) scale(0.5714285714285714)">
+      <rect x="8" y="14" width="40" height="25" rx="5" fill="none" stroke="#2997FF" stroke-width="1.6" opacity="1"/>
+      <line x1="18" y1="39" x2="18" y2="44" stroke="#2997FF" stroke-width="1.6" opacity="1" stroke-linecap="round"/>
+      <line x1="38" y1="39" x2="38" y2="44" stroke="#2997FF" stroke-width="1.6" opacity="1" stroke-linecap="round"/>
+      <line x1="14" y1="44" x2="42" y2="44" stroke="#2997FF" stroke-width="1.4" opacity="1" stroke-linecap="round"/>
+      <path d="M24 21.5 L34 26.5 L24 31.5 Z" fill="#2997FF"/>
+    </g>
+      <text x="74" y="50" fill="#F5F5F7" font-family="-apple-system, BlinkMacSystemFont, 'SF Pro Display', 'SF Pro Text', 'Helvetica Neue', 'Segoe UI', 'Microsoft YaHei UI', 'PingFang SC', 'Noto Sans SC', sans-serif" font-size="22" font-weight="620" letter-spacing="-0.5" text-anchor="start" opacity="1">PandaTv</text>
+      <text x="74" y="77" fill="#A1A1A6" font-family="-apple-system, BlinkMacSystemFont, 'SF Pro Display', 'SF Pro Text', 'Helvetica Neue', 'Segoe UI', 'Microsoft YaHei UI', 'PingFang SC', 'Noto Sans SC', sans-serif" font-size="13" font-weight="400" letter-spacing="0" text-anchor="start" opacity="1">跨端影视客户端</text>
+      <circle cx="386" cy="43" r="13" fill="none" stroke="#2C2C2E" stroke-width="1" opacity="1" />
+      <path d="M382 47 L390 39 M383 39 H390 V46" fill="none" stroke="#2997FF" stroke-width="1.2" stroke-linecap="round"/>
+    
+</svg>

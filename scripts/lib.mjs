@@ -206,29 +206,26 @@ export function renderHero({ mobile = false, theme = "light" } = {}) {
   });
 }
 
-const workProjects = [
-  {
-    id: "panda",
+const workProjects = {
+  panda: {
     title: "PandaTv",
-    desktopLines: ["面向 Windows、Android TV", "与 iPad 的影视客户端。"],
+    description: "面向 Windows、Android TV 与 iPad 的影视客户端。",
     mobileLine: "跨端影视客户端",
     alt: "PandaTv，面向 Windows、Android TV 与 iPad 的影视客户端。",
   },
-  {
-    id: "qiaoji",
-    title: "巧记",
-    desktopLines: ["面向 Windows 的本地", "Markdown 编辑器。"],
-    mobileLine: "Windows 本地 Markdown 编辑器",
-    alt: "巧记，面向 Windows 的本地 Markdown 编辑器。",
+  loopdeck: {
+    title: "LoopDeck",
+    description: "把多个平台的日常任务，收进一个自动调度面板。",
+    mobileLine: "多平台任务自动调度",
+    alt: "LoopDeck，多平台日常任务自动调度面板。",
   },
-  {
-    id: "aog",
-    title: "AOG Notes",
-    desktopLines: ["快速、安静的", "Markdown 笔记框架。"],
-    mobileLine: "安静的 Markdown 笔记框架",
-    alt: "AOG Notes，快速、安静的 Markdown 笔记框架。",
+  viagra: {
+    title: "viagra",
+    description: "为 AI 编码助手维护可持续的项目记忆。",
+    mobileLine: "AI 编码助手的项目记忆",
+    alt: "viagra，为 AI 编码助手维护可持续的项目记忆。",
   },
-];
+};
 
 function projectGlyph(id, x, y, size) {
   const scale = size / 56;
@@ -240,80 +237,69 @@ function projectGlyph(id, x, y, size) {
       ${line(14, 44, 42, 44, palette.blue, 1.4)}
       <path d="M24 21.5 L34 26.5 L24 31.5 Z" fill="${palette.blue}"/>
     `,
-    qiaoji: `
-      ${rect(11, 7, 34, 42, 5, "none", palette.blue, 1.6)}
-      ${line(18, 17, 38, 17, palette.blue, 1.6)}
-      ${line(18, 24, 34, 24, palette.blue, 1.6, 0.5)}
-      ${line(18, 31, 37, 31, palette.blue, 1.6, 0.5)}
-      ${line(18, 38, 30, 38, palette.blue, 1.6, 0.5)}
-      <rect x="30" y="35" width="1.8" height="9" rx="0.9" fill="${palette.blue}"/>
+    loopdeck: `
+      ${rect(7, 11, 42, 34, 6, "none", palette.blue, 1.6)}
+      ${line(7, 21, 49, 21, palette.blue, 1.3, 0.55)}
+      ${rect(14, 27, 12, 10, 3, "none", palette.blue, 1.4)}
+      ${rect(31, 27, 11, 10, 3, "none", palette.blue, 1.4, 0.55)}
+      <path d="M42 38c4-2 6-6 4-10" fill="none" stroke="${palette.blue}" stroke-width="1.5" stroke-linecap="round"/>
+      <path d="M45 28l1 4-4-1" fill="none" stroke="${palette.blue}" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
     `,
-    aog: `
-      ${rect(10, 9, 36, 38, 5, "none", palette.blue, 1.6)}
-      ${line(17, 19, 27, 19, palette.blue, 1.6)}
-      ${line(30, 19, 39, 19, palette.blue, 1.6, 0.45)}
-      ${line(17, 26, 39, 26, palette.blue, 1.6, 0.65)}
-      ${line(17, 33, 35, 33, palette.blue, 1.6, 0.65)}
-      ${line(17, 40, 29, 40, palette.blue, 1.6, 0.45)}
+    viagra: `
+      ${rect(11, 9, 34, 39, 6, "none", palette.blue, 1.6)}
+      ${line(18, 19, 38, 19, palette.blue, 1.5)}
+      ${line(18, 26, 34, 26, palette.blue, 1.5, 0.7)}
+      ${line(18, 33, 37, 33, palette.blue, 1.5, 0.7)}
+      ${line(18, 40, 29, 40, palette.blue, 1.5, 0.45)}
+      <path d="M38 32l-7 10h5l-2 8 8-11h-5z" fill="${palette.blue}"/>
     `,
   };
   return `<g transform="translate(${x} ${y}) scale(${scale})">${glyphs[id]}</g>`;
 }
 
-export function renderWork({ mobile = false, theme = "light" } = {}) {
+export function renderWork(id, { mobile = false, theme = "light" } = {}) {
   setTheme(theme);
+  const project = workProjects[id];
+  if (!project) throw new Error(`Unknown project: ${id}`);
 
   if (mobile) {
-    const width = 480;
-    const height = 444;
-    const cards = workProjects
-      .map((project, index) => {
-        const x = 20;
-        const y = 10 + index * 142;
-        return `
-          ${rect(x, y, 440, 130, 22, "none", palette.line, 1)}
-          ${rect(x + 16, y + 17, 40, 40, 12, palette.tile)}
-          ${projectGlyph(project.id, x + 20, y + 21, 32)}
-          ${label({ text: project.title, x: x + 68, y: y + 51, size: 24, fill: palette.text, weight: 620, tracking: -0.6 })}
-          ${label({ text: project.mobileLine, x: x + 68, y: y + 82, size: 15, fill: palette.muted, weight: 400 })}
-          ${circle(x + 410, y + 33, 14, "none", palette.hairline, 1)}
-          <path d="M${x + 406} ${y + 37} L${x + 414} ${y + 29} M${x + 407} ${y + 29} H${x + 414} V${y + 36}" fill="none" stroke="${palette.blue}" stroke-width="1.3" stroke-linecap="round"/>
-        `;
-      })
-      .join("");
+    const width = 420;
+    const height = 128;
+    const body = `
+      ${rect(1, 1, width - 2, height - 2, 22, "none", palette.line, 1)}
+      ${rect(18, 18, 42, 42, 13, palette.tile)}
+      ${projectGlyph(id, 23, 23, 32)}
+      ${label({ text: project.title, x: 74, y: 50, size: 22, fill: palette.text, weight: 620, tracking: -0.5 })}
+      ${label({ text: project.mobileLine, x: 74, y: 77, size: 13, fill: palette.muted, weight: 400 })}
+      ${circle(386, 43, 13, "none", palette.hairline, 1)}
+      <path d="M382 47 L390 39 M383 39 H390 V46" fill="none" stroke="${palette.blue}" stroke-width="1.2" stroke-linecap="round"/>
+    `;
     return document({
       width,
       height,
-      title: "Selected work",
-      description: workProjects.map((project) => project.alt).join(" "),
-      body: cards,
+      title: project.title,
+      description: project.alt,
+      body,
     });
   }
 
   const width = 1400;
-  const height = 300;
-  const cards = workProjects
-    .map((project, index) => {
-      const x = 20 + index * 460;
-      const y = 10;
-      return `
-        ${rect(x, y, 440, 280, 26, "none", palette.line, 1)}
-        ${rect(x + 26, y + 24, 58, 58, 18, palette.tile)}
-        ${projectGlyph(project.id, x + 33, y + 31, 44)}
-        ${circle(x + 410, y + 42, 17, "none", palette.hairline, 1)}
-        <path d="M${x + 405} ${y + 47} L${x + 415} ${y + 37} M${x + 406} ${y + 37} H${x + 415} V${y + 46}" fill="none" stroke="${palette.blue}" stroke-width="1.4" stroke-linecap="round"/>
-        ${label({ text: project.title, x: x + 26, y: y + 126, size: 31, fill: palette.text, weight: 620, tracking: -0.9 })}
-        ${label({ text: project.desktopLines[0], x: x + 26, y: y + 164, size: 17, fill: palette.muted, weight: 400 })}
-        ${label({ text: project.desktopLines[1], x: x + 26, y: y + 190, size: 17, fill: palette.muted, weight: 400 })}
-      `;
-    })
-    .join("");
+  const height = 132;
+  const body = `
+    ${rect(1, 1, width - 2, height - 2, 26, "none", palette.line, 1)}
+    ${rect(28, 37, 58, 58, 18, palette.tile)}
+    ${projectGlyph(id, 35, 44, 44)}
+    ${label({ text: project.title, x: 104, y: 60, size: 28, fill: palette.text, weight: 620, tracking: -0.7 })}
+    ${label({ text: project.description, x: 104, y: 89, size: 16, fill: palette.muted, weight: 400 })}
+    ${circle(1324, 66, 18, "none", palette.hairline, 1)}
+    <path d="M1318 72 L1330 60 M1320 60 H1330 V70" fill="none" stroke="${palette.blue}" stroke-width="1.4" stroke-linecap="round"/>
+  `;
   return document({
     width,
     height,
-    title: "Selected work",
-    description: workProjects.map((project) => project.alt).join(" "),
-    body: cards,
+    title: project.title,
+    description: project.alt,
+    body,
   });
 }
 
