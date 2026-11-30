@@ -115,33 +115,20 @@ ${body}
 `;
 }
 
-function heroOrb({ cx, cy, radius, mobile = false }) {
-  return `
-    <g class="orb-drift">
-      ${circle(cx, cy, radius + (mobile ? 50 : 74), "url(#orb-glow)")}
-      ${circle(cx, cy, radius, "url(#orb-fill)", "none", 1, 1, 'filter="url(#orb-shadow)"')}
-      <ellipse cx="${cx - radius * 0.3}" cy="${cy - radius * 0.42}" rx="${radius * 0.29}" ry="${radius * 0.14}" fill="#FFFFFF" opacity="0.24" filter="url(#soft-blur)"/>
-      <ellipse cx="${cx + radius * 0.23}" cy="${cy + radius * 0.54}" rx="${radius * 0.48}" ry="${radius * 0.12}" fill="#003473" opacity="0.11" filter="url(#soft-blur)"/>
-      ${circle(cx, cy, radius - 2, "none", "#FFFFFF", 1, 0.16)}
-    </g>
-  `;
-}
-
 export function renderHero({ mobile = false, theme = "light" } = {}) {
   setTheme(theme);
   if (mobile) {
     const width = 720;
     const height = 360;
     const body = `
-      ${heroOrb({ cx: 566, cy: 224, radius: 62, mobile: true })}
       ${label({
         text: `Looks<tspan fill="${palette.blue}">.</tspan>`,
         x: 42,
-        y: 150,
-        size: 92,
+        y: 146,
+        size: 76,
         fill: palette.text,
         weight: 660,
-        tracking: -5,
+        tracking: -4,
         raw: true,
       })}
       ${label({ text: "把复杂，做简单。", x: 44, y: 194, size: 24, fill: palette.text, weight: 520, tracking: -0.4 })}
@@ -152,18 +139,6 @@ export function renderHero({ mobile = false, theme = "light" } = {}) {
       height,
       title: "Looks — 独立开发者",
       description: "把复杂，做简单。独立开发者，专注工具与产品。",
-      style: `
-        .orb-drift {
-          animation: orb-drift 8s ease-in-out infinite;
-          transform-box: fill-box;
-          transform-origin: center;
-        }
-        @keyframes orb-drift {
-          0%, 100% { transform: translateY(0); }
-          50% { transform: translateY(-6px); }
-        }
-        @media (prefers-reduced-motion: reduce) { .orb-drift { animation: none; } }
-      `,
       body,
     });
   }
@@ -171,15 +146,14 @@ export function renderHero({ mobile = false, theme = "light" } = {}) {
   const width = 1400;
   const height = 320;
   const body = `
-    ${heroOrb({ cx: 1118, cy: 158, radius: 74 })}
     ${label({
       text: `Looks<tspan fill="${palette.blue}">.</tspan>`,
       x: 64,
-      y: 184,
-      size: 146,
+      y: 180,
+      size: 120,
       fill: palette.text,
       weight: 660,
-      tracking: -7,
+      tracking: -5,
       raw: true,
     })}
     ${label({ text: "把复杂，做简单。", x: 68, y: 232, size: 28, fill: palette.text, weight: 520, tracking: -0.5 })}
@@ -190,18 +164,6 @@ export function renderHero({ mobile = false, theme = "light" } = {}) {
     height,
     title: "Looks — 独立开发者",
     description: "把复杂，做简单。独立开发者，专注工具与产品。",
-    style: `
-      .orb-drift {
-        animation: orb-drift 8s ease-in-out infinite;
-        transform-box: fill-box;
-        transform-origin: center;
-      }
-      @keyframes orb-drift {
-        0%, 100% { transform: translateY(0); }
-        50% { transform: translateY(-7px); }
-      }
-      @media (prefers-reduced-motion: reduce) { .orb-drift { animation: none; } }
-    `,
     body,
   });
 }
