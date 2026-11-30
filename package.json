@@ -1,0 +1,12 @@
+{
+  "name": "7788dev-profile",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build:assets": "node scripts/build-static.mjs",
+    "update:orbit": "node scripts/update-orbit.mjs"
+  },
+  "engines": {
+    "node": ">=20"
+  }
+}

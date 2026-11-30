@@ -1,0 +1,70 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="720" height="600" viewBox="0 0 720 600" role="img" aria-labelledby="title desc">
+<title id="title">Contribution signal</title>
+<desc id="desc">过去 12 个月共 524 次贡献，86 个活跃日，最长连续 9 天。每日自动更新。</desc>
+<defs>
+  <radialGradient id="orb-fill" cx="34%" cy="28%" r="72%">
+    <stop offset="0" stop-color="#D9F5FF"/>
+    <stop offset="0.16" stop-color="#8FD3FF"/>
+    <stop offset="0.42" stop-color="#3AA0FF"/>
+    <stop offset="0.68" stop-color="#0A84FF"/>
+    <stop offset="0.88" stop-color="#0060D7"/>
+    <stop offset="1" stop-color="#003B91"/>
+  </radialGradient>
+  <radialGradient id="orb-glow" cx="50%" cy="50%" r="50%">
+    <stop offset="0" stop-color="#5AC8FA" stop-opacity="0.28"/>
+    <stop offset="0.52" stop-color="#0071E3" stop-opacity="0.1"/>
+    <stop offset="1" stop-color="#0071E3" stop-opacity="0"/>
+  </radialGradient>
+  <linearGradient id="signal-fill" x1="0" y1="0" x2="0" y2="1">
+    <stop offset="0" stop-color="#0071E3" stop-opacity="0.18"/>
+    <stop offset="1" stop-color="#0071E3" stop-opacity="0"/>
+  </linearGradient>
+  <filter id="soft-blur" x="-30%" y="-30%" width="160%" height="160%">
+    <feGaussianBlur stdDeviation="18"/>
+  </filter>
+  <filter id="orb-shadow" x="-30%" y="-30%" width="170%" height="180%">
+    <feDropShadow dx="0" dy="18" stdDeviation="20" flood-color="#003B91" flood-opacity="0.16"/>
+  </filter>
+</defs>
+<style>
+  text { text-rendering: geometricPrecision; }
+  
+        .signal-point {
+          animation: signal-pulse 3.2s ease-in-out infinite;
+          transform-box: fill-box;
+          transform-origin: center;
+        }
+        @keyframes signal-pulse {
+          0%, 100% { opacity: 0.72; }
+          50% { opacity: 1; }
+        }
+        @media (prefers-reduced-motion: reduce) {
+          .signal-point { animation: none; opacity: 1; }
+        }
+      
+</style>
+
+      <text x="48" y="150" fill="#1D1D1F" font-family="-apple-system, BlinkMacSystemFont, 'SF Pro Display', 'SF Pro Text', 'Helvetica Neue', 'Segoe UI', 'Microsoft YaHei UI', 'PingFang SC', 'Noto Sans SC', sans-serif" font-size="84" font-weight="650" letter-spacing="-3.8" text-anchor="start" opacity="1">524</text>
+      <text x="51" y="188" fill="#6E6E73" font-family="-apple-system, BlinkMacSystemFont, 'SF Pro Display', 'SF Pro Text', 'Helvetica Neue', 'Segoe UI', 'Microsoft YaHei UI', 'PingFang SC', 'Noto Sans SC', sans-serif" font-size="18" font-weight="400" letter-spacing="0" text-anchor="start" opacity="1">contributions</text>
+      <text x="51" y="222" fill="#86868B" font-family="-apple-system, BlinkMacSystemFont, 'SF Pro Display', 'SF Pro Text', 'Helvetica Neue', 'Segoe UI', 'Microsoft YaHei UI', 'PingFang SC', 'Noto Sans SC', sans-serif" font-size="14" font-weight="400" letter-spacing="0" text-anchor="start" opacity="1">86 active days · 9-day best streak</text>
+      <text x="672" y="246" fill="#86868B" font-family="-apple-system, BlinkMacSystemFont, 'SF Pro Display', 'SF Pro Text', 'Helvetica Neue', 'Segoe UI', 'Microsoft YaHei UI', 'PingFang SC', 'Noto Sans SC', sans-serif" font-size="12" font-weight="400" letter-spacing="0" text-anchor="end" opacity="1">Last 12 months</text>
+      
+    <clipPath id="signal-mobile-clip">
+      <rect x="48" y="272" width="624" height="192" rx="2"/>
+    </clipPath>
+    <g clip-path="url(#signal-mobile-clip)">
+      <path d="M 48.00 462.00 C 50.00 462.00, 56.00 473.05, 60.00 462.00 C 64.00 450.95, 68.00 395.68, 72.00 395.68 C 76.00 395.68, 80.00 450.95, 84.00 462.00 C 88.00 473.05, 92.00 462.00, 96.00 462.00 C 100.00 462.00, 104.00 462.00, 108.00 462.00 C 112.00 462.00, 116.00 462.00, 120.00 462.00 C 124.00 462.00, 128.00 462.00, 132.00 462.00 C 136.00 462.00, 140.00 462.00, 144.00 462.00 C 148.00 462.00, 152.00 462.00, 156.00 462.00 C 160.00 462.00, 164.00 462.00, 168.00 462.00 C 172.00 462.00, 176.00 462.00, 180.00 462.00 C 184.00 462.00, 188.00 462.00, 192.00 462.00 C 196.00 462.00, 200.00 462.00, 204.00 462.00 C 208.00 462.00, 212.00 462.00, 216.00 462.00 C 220.00 462.00, 224.00 462.00, 228.00 462.00 C 232.00 462.00, 236.00 462.00, 240.00 462.00 C 244.00 462.00, 248.00 462.00, 252.00 462.00 C 256.00 462.00, 260.00 462.00, 264.00 462.00 C 268.00 462.00, 272.00 462.00, 276.00 462.00 C 280.00 462.00, 284.00 462.00, 288.00 462.00 C 292.00 462.00, 296.00 475.16, 300.00 462.00 C 304.00 448.84, 308.00 398.32, 312.00 383.05 C 316.00 367.79, 320.00 357.26, 324.00 370.42 C 328.00 383.58, 332.00 446.74, 336.00 462.00 C 340.00 477.26, 344.00 465.16, 348.00 462.00 C 352.00 458.84, 356.00 448.84, 360.00 443.05 C 364.00 437.26, 368.00 424.11, 372.00 427.26 C 376.00 430.42, 380.00 456.21, 384.00 462.00 C 388.00 467.79, 392.00 463.58, 396.00 462.00 C 400.00 460.42, 404.00 453.05, 408.00 452.53 C 412.00 452.00, 416.00 457.79, 420.00 458.84 C 424.00 459.89, 428.00 460.42, 432.00 458.84 C 436.00 457.26, 440.00 469.89, 444.00 449.37 C 448.00 428.84, 452.00 349.89, 456.00 335.68 C 460.00 321.47, 464.00 373.05, 468.00 364.11 C 472.00 355.16, 476.00 266.21, 480.00 282.00 C 484.00 297.79, 488.00 429.89, 492.00 458.84 C 496.00 487.79, 500.00 462.53, 504.00 455.68 C 508.00 448.84, 512.00 424.11, 516.00 417.79 C 520.00 411.47, 524.00 414.11, 528.00 417.79 C 532.00 421.47, 536.00 437.26, 540.00 439.89 C 544.00 442.53, 548.00 450.95, 552.00 433.58 C 556.00 416.21, 560.00 348.84, 564.00 335.68 C 568.00 322.53, 572.00 352.00, 576.00 354.63 C 580.00 357.26, 584.00 336.21, 588.00 351.47 C 592.00 366.74, 596.00 434.11, 600.00 446.21 C 604.00 458.32, 608.00 426.74, 612.00 424.11 C 616.00 421.47, 620.00 435.16, 624.00 430.42 C 628.00 425.68, 632.00 409.37, 636.00 395.68 C 640.00 382.00, 644.00 358.84, 648.00 348.32 C 652.00 337.79, 656.00 320.95, 660.00 332.53 C 664.00 344.11, 670.00 403.58, 672.00 417.79 L 672 462 L 48 462 Z" fill="url(#signal-fill)"/>
+      <path class="signal-line" pathLength="1" d="M 48.00 462.00 C 50.00 462.00, 56.00 473.05, 60.00 462.00 C 64.00 450.95, 68.00 395.68, 72.00 395.68 C 76.00 395.68, 80.00 450.95, 84.00 462.00 C 88.00 473.05, 92.00 462.00, 96.00 462.00 C 100.00 462.00, 104.00 462.00, 108.00 462.00 C 112.00 462.00, 116.00 462.00, 120.00 462.00 C 124.00 462.00, 128.00 462.00, 132.00 462.00 C 136.00 462.00, 140.00 462.00, 144.00 462.00 C 148.00 462.00, 152.00 462.00, 156.00 462.00 C 160.00 462.00, 164.00 462.00, 168.00 462.00 C 172.00 462.00, 176.00 462.00, 180.00 462.00 C 184.00 462.00, 188.00 462.00, 192.00 462.00 C 196.00 462.00, 200.00 462.00, 204.00 462.00 C 208.00 462.00, 212.00 462.00, 216.00 462.00 C 220.00 462.00, 224.00 462.00, 228.00 462.00 C 232.00 462.00, 236.00 462.00, 240.00 462.00 C 244.00 462.00, 248.00 462.00, 252.00 462.00 C 256.00 462.00, 260.00 462.00, 264.00 462.00 C 268.00 462.00, 272.00 462.00, 276.00 462.00 C 280.00 462.00, 284.00 462.00, 288.00 462.00 C 292.00 462.00, 296.00 475.16, 300.00 462.00 C 304.00 448.84, 308.00 398.32, 312.00 383.05 C 316.00 367.79, 320.00 357.26, 324.00 370.42 C 328.00 383.58, 332.00 446.74, 336.00 462.00 C 340.00 477.26, 344.00 465.16, 348.00 462.00 C 352.00 458.84, 356.00 448.84, 360.00 443.05 C 364.00 437.26, 368.00 424.11, 372.00 427.26 C 376.00 430.42, 380.00 456.21, 384.00 462.00 C 388.00 467.79, 392.00 463.58, 396.00 462.00 C 400.00 460.42, 404.00 453.05, 408.00 452.53 C 412.00 452.00, 416.00 457.79, 420.00 458.84 C 424.00 459.89, 428.00 460.42, 432.00 458.84 C 436.00 457.26, 440.00 469.89, 444.00 449.37 C 448.00 428.84, 452.00 349.89, 456.00 335.68 C 460.00 321.47, 464.00 373.05, 468.00 364.11 C 472.00 355.16, 476.00 266.21, 480.00 282.00 C 484.00 297.79, 488.00 429.89, 492.00 458.84 C 496.00 487.79, 500.00 462.53, 504.00 455.68 C 508.00 448.84, 512.00 424.11, 516.00 417.79 C 520.00 411.47, 524.00 414.11, 528.00 417.79 C 532.00 421.47, 536.00 437.26, 540.00 439.89 C 544.00 442.53, 548.00 450.95, 552.00 433.58 C 556.00 416.21, 560.00 348.84, 564.00 335.68 C 568.00 322.53, 572.00 352.00, 576.00 354.63 C 580.00 357.26, 584.00 336.21, 588.00 351.47 C 592.00 366.74, 596.00 434.11, 600.00 446.21 C 604.00 458.32, 608.00 426.74, 612.00 424.11 C 616.00 421.47, 620.00 435.16, 624.00 430.42 C 628.00 425.68, 632.00 409.37, 636.00 395.68 C 640.00 382.00, 644.00 358.84, 648.00 348.32 C 652.00 337.79, 656.00 320.95, 660.00 332.53 C 664.00 344.11, 670.00 403.58, 672.00 417.79" fill="none" stroke="#0071E3" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+    </g>
+    <line x1="48" y1="462" x2="672" y2="462" stroke="#E5E5EA" stroke-width="1" opacity="1" stroke-linecap="round"/>
+    <g class="signal-point">
+      <circle cx="672" cy="417.7894736842105" r="11" fill="#0071E3" stroke="none" stroke-width="1" opacity="0.12" />
+      <circle cx="672" cy="417.7894736842105" r="5.2" fill="#0071E3" stroke="#FFFFFF" stroke-width="1.8" opacity="1" />
+    </g>
+  
+      <line x1="48" y1="528" x2="672" y2="528" stroke="#E5E5EA" stroke-width="1" opacity="1" stroke-linecap="round"/>
+      <circle cx="51" cy="544" r="3" fill="#0071E3" stroke="none" stroke-width="1" opacity="1" />
+      <text x="64" y="548" fill="#86868B" font-family="-apple-system, BlinkMacSystemFont, 'SF Pro Display', 'SF Pro Text', 'Helvetica Neue', 'Segoe UI', 'Microsoft YaHei UI', 'PingFang SC', 'Noto Sans SC', sans-serif" font-size="11" font-weight="400" letter-spacing="0" text-anchor="start" opacity="1">Updated daily by GitHub Actions</text>
+      <text x="669" y="548" fill="#86868B" font-family="-apple-system, BlinkMacSystemFont, 'SF Pro Display', 'SF Pro Text', 'Helvetica Neue', 'Segoe UI', 'Microsoft YaHei UI', 'PingFang SC', 'Noto Sans SC', sans-serif" font-size="11" font-weight="400" letter-spacing="0" text-anchor="end" opacity="1">2026.11.30</text>
+    
+</svg>
