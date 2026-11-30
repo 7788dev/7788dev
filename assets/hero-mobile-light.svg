@@ -29,29 +29,9 @@
 <style>
   text { text-rendering: geometricPrecision; }
   
-        .orb-drift {
-          animation: orb-drift 8s ease-in-out infinite;
-          transform-box: fill-box;
-          transform-origin: center;
-        }
-        @keyframes orb-drift {
-          0%, 100% { transform: translateY(0); }
-          50% { transform: translateY(-6px); }
-        }
-        @media (prefers-reduced-motion: reduce) { .orb-drift { animation: none; } }
-      
 </style>
 
-      
-    <g class="orb-drift">
-      <circle cx="566" cy="224" r="112" fill="url(#orb-glow)" stroke="none" stroke-width="1" opacity="1" />
-      <circle cx="566" cy="224" r="62" fill="url(#orb-fill)" stroke="none" stroke-width="1" opacity="1" filter="url(#orb-shadow)"/>
-      <ellipse cx="547.4" cy="197.96" rx="17.98" ry="8.680000000000001" fill="#FFFFFF" opacity="0.24" filter="url(#soft-blur)"/>
-      <ellipse cx="580.26" cy="257.48" rx="29.759999999999998" ry="7.4399999999999995" fill="#003473" opacity="0.11" filter="url(#soft-blur)"/>
-      <circle cx="566" cy="224" r="60" fill="none" stroke="#FFFFFF" stroke-width="1" opacity="0.16" />
-    </g>
-  
-      <text x="42" y="150" fill="#1D1D1F" font-family="-apple-system, BlinkMacSystemFont, 'SF Pro Display', 'SF Pro Text', 'Helvetica Neue', 'Segoe UI', 'Microsoft YaHei UI', 'PingFang SC', 'Noto Sans SC', sans-serif" font-size="92" font-weight="660" letter-spacing="-5" text-anchor="start" opacity="1">Looks<tspan fill="#0071E3">.</tspan></text>
+      <text x="42" y="146" fill="#1D1D1F" font-family="-apple-system, BlinkMacSystemFont, 'SF Pro Display', 'SF Pro Text', 'Helvetica Neue', 'Segoe UI', 'Microsoft YaHei UI', 'PingFang SC', 'Noto Sans SC', sans-serif" font-size="76" font-weight="660" letter-spacing="-4" text-anchor="start" opacity="1">Looks<tspan fill="#0071E3">.</tspan></text>
       <text x="44" y="194" fill="#1D1D1F" font-family="-apple-system, BlinkMacSystemFont, 'SF Pro Display', 'SF Pro Text', 'Helvetica Neue', 'Segoe UI', 'Microsoft YaHei UI', 'PingFang SC', 'Noto Sans SC', sans-serif" font-size="24" font-weight="520" letter-spacing="-0.4" text-anchor="start" opacity="1">把复杂，做简单。</text>
       <text x="44" y="225" fill="#6E6E73" font-family="-apple-system, BlinkMacSystemFont, 'SF Pro Display', 'SF Pro Text', 'Helvetica Neue', 'Segoe UI', 'Microsoft YaHei UI', 'PingFang SC', 'Noto Sans SC', sans-serif" font-size="15" font-weight="400" letter-spacing="0" text-anchor="start" opacity="1">独立开发者，专注工具与产品。</text>
     
