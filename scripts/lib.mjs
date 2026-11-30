@@ -115,10 +115,6 @@ ${body}
 `;
 }
 
-function cardOutline(width, height, radius) {
-  return rect(1, 1, width - 2, height - 2, radius, "none", palette.line, 1);
-}
-
 function heroOrb({ cx, cy, radius, mobile = false }) {
   return `
     <g class="orb-drift">
@@ -135,21 +131,21 @@ export function renderHero({ mobile = false, theme = "light" } = {}) {
   setTheme(theme);
   if (mobile) {
     const width = 720;
-    const height = 520;
+    const height = 360;
     const body = `
-      ${heroOrb({ cx: 552, cy: 394, radius: 78, mobile: true })}
+      ${heroOrb({ cx: 566, cy: 224, radius: 62, mobile: true })}
       ${label({
         text: `Looks<tspan fill="${palette.blue}">.</tspan>`,
-        x: 48,
-        y: 218,
-        size: 116,
+        x: 42,
+        y: 150,
+        size: 92,
         fill: palette.text,
         weight: 660,
-        tracking: -6,
+        tracking: -5,
         raw: true,
       })}
-      ${label({ text: "把复杂，做简单。", x: 50, y: 274, size: 30, fill: palette.text, weight: 520, tracking: -0.5 })}
-      ${label({ text: "独立开发者，专注工具与产品。", x: 50, y: 311, size: 18, fill: palette.muted, weight: 400 })}
+      ${label({ text: "把复杂，做简单。", x: 44, y: 194, size: 24, fill: palette.text, weight: 520, tracking: -0.4 })}
+      ${label({ text: "独立开发者，专注工具与产品。", x: 44, y: 225, size: 15, fill: palette.muted, weight: 400 })}
     `;
     return document({
       width,
@@ -173,21 +169,21 @@ export function renderHero({ mobile = false, theme = "light" } = {}) {
   }
 
   const width = 1400;
-  const height = 448;
+  const height = 320;
   const body = `
-    ${heroOrb({ cx: 1124, cy: 218, radius: 94 })}
+    ${heroOrb({ cx: 1118, cy: 158, radius: 74 })}
     ${label({
       text: `Looks<tspan fill="${palette.blue}">.</tspan>`,
-      x: 78,
-      y: 250,
-      size: 184,
+      x: 64,
+      y: 184,
+      size: 146,
       fill: palette.text,
       weight: 660,
-      tracking: -9,
+      tracking: -7,
       raw: true,
     })}
-    ${label({ text: "把复杂，做简单。", x: 84, y: 314, size: 34, fill: palette.text, weight: 520, tracking: -0.6 })}
-    ${label({ text: "独立开发者，专注工具与产品。", x: 84, y: 360, size: 21, fill: palette.muted, weight: 400 })}
+    ${label({ text: "把复杂，做简单。", x: 68, y: 232, size: 28, fill: palette.text, weight: 520, tracking: -0.5 })}
+    ${label({ text: "独立开发者，专注工具与产品。", x: 68, y: 266, size: 18, fill: palette.muted, weight: 400 })}
   `;
   return document({
     width,
@@ -210,26 +206,29 @@ export function renderHero({ mobile = false, theme = "light" } = {}) {
   });
 }
 
-const workProjects = {
-  panda: {
+const workProjects = [
+  {
+    id: "panda",
     title: "PandaTv",
-    description: "面向 Windows、Android TV 与 iPad 的影视客户端。",
-    mobileLines: ["面向 Windows、Android TV", "与 iPad 的影视客户端。"],
+    desktopLines: ["面向 Windows、Android TV", "与 iPad 的影视客户端。"],
+    mobileLine: "跨端影视客户端",
     alt: "PandaTv，面向 Windows、Android TV 与 iPad 的影视客户端。",
   },
-  qiaoji: {
+  {
+    id: "qiaoji",
     title: "巧记",
-    description: "在 Windows 上，打开文件就能写的 Markdown 编辑器。",
-    mobileLines: ["在 Windows 上，打开文件", "就能写的 Markdown 编辑器。"],
+    desktopLines: ["面向 Windows 的本地", "Markdown 编辑器。"],
+    mobileLine: "Windows 本地 Markdown 编辑器",
     alt: "巧记，面向 Windows 的本地 Markdown 编辑器。",
   },
-  aog: {
+  {
+    id: "aog",
     title: "AOG Notes",
-    description: "快速、安静的 Markdown 笔记框架。",
-    mobileLines: ["快速、安静的", "Markdown 笔记框架。"],
+    desktopLines: ["快速、安静的", "Markdown 笔记框架。"],
+    mobileLine: "安静的 Markdown 笔记框架",
     alt: "AOG Notes，快速、安静的 Markdown 笔记框架。",
   },
-};
+];
 
 function projectGlyph(id, x, y, size) {
   const scale = size / 56;
@@ -261,50 +260,60 @@ function projectGlyph(id, x, y, size) {
   return `<g transform="translate(${x} ${y}) scale(${scale})">${glyphs[id]}</g>`;
 }
 
-export function renderWork(id, { mobile = false, theme = "light" } = {}) {
+export function renderWork({ mobile = false, theme = "light" } = {}) {
   setTheme(theme);
-  const project = workProjects[id];
-  if (!project) throw new Error(`Unknown project: ${id}`);
 
   if (mobile) {
-    const width = 640;
-    const height = 240;
-    const body = `
-      ${cardOutline(width, height, 26)}
-      ${rect(40, 40, 62, 62, 18, palette.tile)}
-      ${projectGlyph(id, 43, 43, 56)}
-      ${label({ text: project.title, x: 122, y: 78, size: 34, fill: palette.text, weight: 620, tracking: -1 })}
-      ${circle(586, 56, 18, "none", palette.hairline, 1)}
-      <path d="M581 61 L591 51 M583 51 H591 V59" fill="none" stroke="${palette.blue}" stroke-width="1.5" stroke-linecap="round"/>
-      ${label({ text: project.mobileLines[0], x: 40, y: 152, size: 21, fill: palette.muted, weight: 400 })}
-      ${label({ text: project.mobileLines[1], x: 40, y: 186, size: 21, fill: palette.muted, weight: 400 })}
-    `;
+    const width = 480;
+    const height = 444;
+    const cards = workProjects
+      .map((project, index) => {
+        const x = 20;
+        const y = 10 + index * 142;
+        return `
+          ${rect(x, y, 440, 130, 22, "none", palette.line, 1)}
+          ${rect(x + 16, y + 17, 40, 40, 12, palette.tile)}
+          ${projectGlyph(project.id, x + 20, y + 21, 32)}
+          ${label({ text: project.title, x: x + 68, y: y + 51, size: 24, fill: palette.text, weight: 620, tracking: -0.6 })}
+          ${label({ text: project.mobileLine, x: x + 68, y: y + 82, size: 15, fill: palette.muted, weight: 400 })}
+          ${circle(x + 410, y + 33, 14, "none", palette.hairline, 1)}
+          <path d="M${x + 406} ${y + 37} L${x + 414} ${y + 29} M${x + 407} ${y + 29} H${x + 414} V${y + 36}" fill="none" stroke="${palette.blue}" stroke-width="1.3" stroke-linecap="round"/>
+        `;
+      })
+      .join("");
     return document({
       width,
       height,
-      title: project.title,
-      description: project.alt,
-      body,
+      title: "Selected work",
+      description: workProjects.map((project) => project.alt).join(" "),
+      body: cards,
     });
   }
 
   const width = 1400;
-  const height = 208;
-  const body = `
-    ${cardOutline(width, height, 28)}
-    ${rect(58, 66, 76, 76, 22, palette.tile)}
-    ${projectGlyph(id, 68, 76, 56)}
-    ${label({ text: project.title, x: 172, y: 108, size: 42, fill: palette.text, weight: 620, tracking: -1.4 })}
-    ${label({ text: project.description, x: 172, y: 150, size: 21, fill: palette.muted, weight: 400 })}
-    ${circle(1328, 104, 22, "none", palette.hairline, 1)}
-    <path d="M1322 110 L1334 98 M1324 98 H1334 V108" fill="none" stroke="${palette.blue}" stroke-width="1.6" stroke-linecap="round"/>
-  `;
+  const height = 300;
+  const cards = workProjects
+    .map((project, index) => {
+      const x = 20 + index * 460;
+      const y = 10;
+      return `
+        ${rect(x, y, 440, 280, 26, "none", palette.line, 1)}
+        ${rect(x + 26, y + 24, 58, 58, 18, palette.tile)}
+        ${projectGlyph(project.id, x + 33, y + 31, 44)}
+        ${circle(x + 410, y + 42, 17, "none", palette.hairline, 1)}
+        <path d="M${x + 405} ${y + 47} L${x + 415} ${y + 37} M${x + 406} ${y + 37} H${x + 415} V${y + 46}" fill="none" stroke="${palette.blue}" stroke-width="1.4" stroke-linecap="round"/>
+        ${label({ text: project.title, x: x + 26, y: y + 126, size: 31, fill: palette.text, weight: 620, tracking: -0.9 })}
+        ${label({ text: project.desktopLines[0], x: x + 26, y: y + 164, size: 17, fill: palette.muted, weight: 400 })}
+        ${label({ text: project.desktopLines[1], x: x + 26, y: y + 190, size: 17, fill: palette.muted, weight: 400 })}
+      `;
+    })
+    .join("");
   return document({
     width,
     height,
-    title: project.title,
-    description: project.alt,
-    body,
+    title: "Selected work",
+    description: workProjects.map((project) => project.alt).join(" "),
+    body: cards,
   });
 }
 
@@ -326,15 +335,15 @@ const stackItems = [
 export function renderStack({ mobile = false, theme = "light" } = {}) {
   setTheme(theme);
   if (mobile) {
-    const width = 640;
-    const height = 220;
-    const columns = [65, 167, 269, 371, 473, 575];
-    const rows = [62, 158];
+    const width = 480;
+    const height = 150;
+    const columns = [40, 120, 200, 280, 360, 440];
+    const rows = [46, 106];
     const items = stackItems
       .map(([slug, name], index) => {
         const column = index % 6;
         const row = Math.floor(index / 6);
-        return icon(slug, columns[column] - 19, rows[row] - 19, 38, palette.icon, 1, name);
+        return icon(slug, columns[column] - 15, rows[row] - 15, 30, palette.icon, 1, name);
       })
       .join("");
     return document({
@@ -348,16 +357,12 @@ export function renderStack({ mobile = false, theme = "light" } = {}) {
   }
 
   const width = 1400;
-  const height = 230;
-  const columns = [222, 414, 606, 798, 990, 1182];
-  const rows = [64, 162];
+  const height = 122;
+  const columns = Array.from({ length: 12 }, (_, index) => 138 + index * 102);
   const items = stackItems
     .map(([slug, name], index) => {
-      const column = index % 6;
-      const row = Math.floor(index / 6);
-      const x = columns[column];
-      const y = rows[row];
-      return icon(slug, x - 23, y - 23, 46, palette.icon, 1, name);
+      const x = columns[index];
+      return icon(slug, x - 21, 40, 42, palette.icon, 1, name);
     })
     .join("");
 
@@ -477,33 +482,33 @@ export function renderOrbit({ days, updatedAt, theme = "light" } = {}) {
 
   function build({ mobile }) {
     const width = mobile ? 720 : 1400;
-    const height = mobile ? 600 : 300;
-    const chartX = mobile ? 48 : 690;
-    const chartY = mobile ? 282 : 74;
-    const chartWidth = mobile ? 624 : 618;
-    const chartHeight = mobile ? 180 : 150;
-    const totalX = mobile ? 48 : 68;
-    const totalY = mobile ? 150 : 156;
-    const labelY = mobile ? 188 : 197;
-    const statsY = mobile ? 222 : 234;
-    const updateY = mobile ? 548 : 268;
+    const height = mobile ? 330 : 210;
+    const chartX = mobile ? 44 : 650;
+    const chartY = mobile ? 188 : 48;
+    const chartWidth = mobile ? 632 : 670;
+    const chartHeight = mobile ? 80 : 100;
+    const totalX = mobile ? 44 : 64;
+    const totalY = mobile ? 100 : 104;
+    const labelY = mobile ? 130 : 134;
+    const statsY = mobile ? 154 : 158;
+    const updateY = mobile ? 312 : 190;
 
     const body = `
-      ${label({ text: String(stats.total), x: totalX, y: totalY, size: mobile ? 84 : 92, fill: palette.text, weight: 650, tracking: -3.8 })}
-      ${label({ text: "contributions", x: mobile ? 51 : 72, y: labelY, size: 18, fill: palette.muted, weight: 400 })}
+      ${label({ text: String(stats.total), x: totalX, y: totalY, size: mobile ? 62 : 56, fill: palette.text, weight: 650, tracking: -2.6 })}
+      ${label({ text: "contributions", x: mobile ? 47 : 67, y: labelY, size: 17, fill: palette.muted, weight: 400 })}
       ${label({
         text: `${stats.activeDays} active days · ${stats.longestStreak}-day best streak`,
-        x: mobile ? 51 : 72,
+        x: mobile ? 47 : 67,
         y: statsY,
-        size: 14,
+        size: 13,
         fill: palette.faint,
         weight: 400,
       })}
       ${label({
         text: "Last 12 months",
-        x: mobile ? 672 : 1308,
-        y: mobile ? 246 : 68,
-        size: 12,
+        x: mobile ? 676 : 1322,
+        y: mobile ? 176 : 38,
+        size: 11,
         fill: palette.faint,
         weight: 400,
         anchor: "end",
@@ -516,10 +521,10 @@ export function renderOrbit({ days, updatedAt, theme = "light" } = {}) {
         values: stats.weekTotals,
         id: mobile ? "signal-mobile" : "signal-desktop",
       })}
-      ${line(mobile ? 48 : 68, updateY - 20, width - (mobile ? 48 : 68), updateY - 20, palette.hairline, 1)}
-      ${circle(mobile ? 51 : 72, updateY - 4, 3, palette.blue)}
-      ${label({ text: "Updated daily by GitHub Actions", x: mobile ? 64 : 84, y: updateY, size: 11, fill: palette.faint, weight: 400 })}
-      ${label({ text: dateText, x: width - (mobile ? 51 : 71), y: updateY, size: 11, fill: palette.faint, weight: 400, anchor: "end" })}
+      ${line(mobile ? 44 : 64, updateY - 18, width - (mobile ? 44 : 64), updateY - 18, palette.hairline, 1)}
+      ${circle(mobile ? 47 : 67, updateY - 4, 3, palette.blue)}
+      ${label({ text: "Updated daily by GitHub Actions", x: mobile ? 59 : 79, y: updateY, size: 10, fill: palette.faint, weight: 400 })}
+      ${label({ text: dateText, x: width - (mobile ? 47 : 67), y: updateY, size: 10, fill: palette.faint, weight: 400, anchor: "end" })}
     `;
 
     return document({
